@@ -797,6 +797,8 @@ function picture(n){
 const ready=Promise.all(['FarmMap','FarmMailbox','DragonStatue','Decor'].map(picture)).then(([farm,mail,statue,sheet])=>{
  atlas=sheet;
  c=bg.getContext('2d');c.imageSmoothingEnabled=false;c.drawImage(farm,0,0);
+ // Render the baked-in starter plot as lawn. Soil and beds belong to the editable layer.
+ R(46*T,23*T,9*T,7*T,'#7bf2b5');
  c.drawImage(statue,1148,116);c.drawImage(mail,876,264);
  const f=new Set(ground.fence.map(([x,y])=>x+1000*y));
  for(let [x,y] of ground.fence){
@@ -811,6 +813,10 @@ const ready=Promise.all(['FarmMap','FarmMailbox','DragonStatue','Decor'].map(pic
   let x=rand(138),y=rand(103);
   if(ground.rows[y][x]!='+'||x>44&&x<56&&y<31)continue;
   let a=x*T+rand(12),b=y*T+rand(12);
+  R(a,b,3,1,'#58d8a2');D(a+3,b-1,'#55d59d');D(a-1,b-1,'#adf7be')
+ }
+ for(let i=0;i<10;i++){
+  const a=46*T+1+rand(9*T-5),b=23*T+1+rand(7*T-2);
   R(a,b,3,1,'#58d8a2');D(a+3,b-1,'#55d59d');D(a-1,b-1,'#adf7be')
  }
 });
